@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clearflow Plumbing</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffffff'/%3E%3Cpath d='M20 2 35.600 11v18L20 38 4.400 29V11z' fill='none' stroke='%230b7fb0' stroke-width='2'/%3E%3Cpath d='M20 9.500s-7.500 8.600-7.500 13.600a7.500 7.500 0 0 0 15 0c0-5-7.500-13.600-7.500-13.600z' fill='%231a96c9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#ffffff;
+    --panel:#f3f7fa;
+    --panel2:#e8f0f5;
+    --accent:#0b7fb0;
+    --accent-light:#0a7aa8;
+    --accent2:#a8680a;
+    --paper:#0e1b27;
+    --paper-dim:#4a5d6c;
+    --slate:#66798a;
+    --line: rgba(14,27,39,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Oswald', sans-serif; text-transform:uppercase; letter-spacing:0.01em; line-height:1.05;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--accent-light);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:''; width:18px; height:2px; background:var(--accent);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1180px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand svg{width:34px; height:34px; flex-shrink:0;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.1;}
+  .brand-text .name{font-family:'Oswald', sans-serif; font-weight:700; font-size:19px; letter-spacing:0.02em;}
+  .brand-text .place{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:0.14em; color:var(--accent-light);}
+  .nav-links{display:flex; gap:34px; font-size:14px; font-weight:500;}
+  .nav-links a{color:var(--paper-dim); transition:color .2s;}
+  .nav-links a:hover{color:var(--accent-light);}
+  .nav-cta{
+    display:flex; align-items:center; gap:10px;
+    background:var(--accent); color:#fff; font-weight:600; font-size:13.5px;
+    padding:10px 18px; border-radius:3px; letter-spacing:0.02em;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:#096a95;}
+  .nav-toggle{display:none; background:none; border:none; color:var(--paper); font-size:26px; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative; padding:88px 0 80px; overflow:hidden;}
+  .hero-grid{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .hero h1{font-size:clamp(40px, 5.4vw, 68px); font-weight:700; color:var(--paper);}
+  .hero h1 em{font-style:normal; color:var(--accent-light);}
+  .hero p.lede{
+    margin-top:22px; max-width:460px; color:var(--paper-dim); font-size:16.5px;
+  }
+  .plate{
+    margin-top:22px;
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--line); border-radius:3px;
+    padding:9px 14px;
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:0.14em;
+    color:var(--accent2); background:rgba(168,104,10,0.07);
+  }
+  .plate::before{content:'●'; color:var(--accent-light); font-size:8px;}
+  .hero-ctas{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 24px; border-radius:3px; font-weight:600; font-size:14.5px;
+    letter-spacing:0.01em; transition:transform .15s ease, background .2s;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:#096a95;}
+  .btn-outline{border:1px solid var(--accent2); color:var(--paper);}
+  .btn-outline:hover{background:rgba(168,104,10,0.08);}
+  .btn-whatsapp{background:#25D366; color:#ffffff;}
+  .btn-whatsapp:hover{background:#2fe077;}
+  .btn svg{width:18px; height:18px;}
+
+  .hero-photo{position:relative; border-radius:6px; overflow:hidden; aspect-ratio:4/5; border:1px solid var(--line);}
+  .hero-photo img{width:100%; height:100%; object-fit:cover; filter:saturate(0.92) contrast(1.05);}
+  .hero-photo::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,21,32,0) 55%, rgba(10,21,32,0.75) 100%);
+  }
+  .hero-photo-tag{
+    color:#fff !important; position:absolute; left:16px; bottom:16px; z-index:2;
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.1em;
+    color:var(--paper-dim); text-transform:uppercase;
+  }
+
+  /* ---------- PIPELINE (signature spine) ---------- */
+  .pipeline{position:relative;}
+  .spine{
+    position:absolute; left:32px; top:0; bottom:0; width:2px;
+    background:linear-gradient(180deg, transparent, var(--accent) 6%, var(--accent) 94%, transparent);
+    opacity:0.55;
+  }
+  .section{position:relative; padding:96px 0; border-top:1px solid var(--line);}
+  #work{background:var(--panel);}
+  #work .joint .dot{background:var(--panel);}
+  .section .wrap{position:relative;}
+  .joint{
+    position:absolute; left:0; top:2px; display:flex; align-items:center; gap:14px;
+    transform:translateX(-100%);
+    width:0;
+  }
+  .joint .dot{
+    position:absolute; left:32px; width:9px; height:9px; border-radius:50%;
+    background:var(--ink); border:2px solid var(--accent-light); transform:translate(-50%,-3px);
+  }
+  .joint .branch{
+    position:absolute; left:32px; top:1px; height:2px; width:0; background:var(--accent-light);
+    transition:width .5s ease;
+  }
+  .section.in-view .joint .branch{width:32px;}
+
+  .section-head{margin-bottom:44px; max-width:640px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); margin-top:14px; color:var(--paper);}
+  .section-head p{color:var(--paper-dim); margin-top:14px; font-size:15.5px;}
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:6px; overflow:hidden;
+  }
+  .service-card{background:var(--panel); padding:30px 26px; transition:background .2s;}
+  .service-card:hover{background:var(--panel2);}
+  .service-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--accent-light);
+    letter-spacing:0.12em; margin-bottom:16px; display:block;
+  }
+  .service-card h3{font-size:18px; font-weight:600; color:var(--paper); margin-bottom:10px; text-transform:none;}
+  .service-card p{font-size:14px; color:var(--paper-dim);}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:10px;
+  }
+  .gallery-grid a{grid-column:span 2; grid-row:span 2; position:relative; overflow:hidden; border-radius:4px; border:1px solid var(--line);}
+  .gallery-grid a:nth-child(2), .gallery-grid a:nth-child(3){grid-column:span 2; grid-row:span 1;}
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .3s ease; filter:saturate(0.85);}
+  .gallery-grid a:hover img{transform:scale(1.06); filter:saturate(1);}
+  .gallery-cap{
+    position:absolute; left:0; right:0; bottom:0; padding:10px 14px;
+    background:linear-gradient(180deg, transparent, rgba(10,21,32,0.85));
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.06em; color:#fff;
+  }
+
+  /* ---------- TRUST / GAUGES ---------- */
+  .gauges{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  .gauge{text-align:center;}
+  .gauge svg{width:120px; height:120px;}
+  .gauge-ring-bg{fill:none; stroke:var(--line); stroke-width:6;}
+  .gauge-ring{fill:none; stroke:var(--accent-light); stroke-width:6; stroke-linecap:round;
+    stroke-dasharray:326; stroke-dashoffset:326; transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);}
+  .gauge-num{font-family:'JetBrains Mono', monospace; font-size:22px; font-weight:500; fill:var(--paper);}
+  .gauge-label{margin-top:14px; font-size:13.5px; color:var(--paper-dim); max-width:150px; margin-left:auto; margin-right:auto;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:56px; display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center;
+  }
+  .contact-panel h2{font-size:clamp(26px,3vw,36px); color:var(--paper);}
+  .contact-panel p{color:var(--paper-dim); margin-top:14px; max-width:420px; font-size:15px;}
+  .contact-list{display:flex; flex-direction:column; gap:0;}
+  .contact-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0; border-bottom:1px solid var(--line);
+    font-family:'JetBrains Mono', monospace; font-size:13.5px;
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row span:first-child{color:var(--slate); letter-spacing:0.08em; text-transform:uppercase; font-size:11px;}
+  .contact-row span:last-child{color:var(--paper);}
+  .contact-actions{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:36px 0;}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-row p{font-size:12.5px; color:var(--slate); font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .float-wa{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+    transition:transform .2s ease;
+  }
+  .float-wa:hover{transform:scale(1.08);}
+  .float-wa svg{width:28px; height:28px;}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .spine, .joint{display:none;}
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo{aspect-ratio:16/10; order:-1;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .gallery-grid a, .gallery-grid a:nth-child(2), .gallery-grid a:nth-child(3){grid-column:span 1; grid-row:span 1;}
+    .gauges{grid-template-columns:1fr 1fr; row-gap:36px;}
+    .contact-panel{grid-template-columns:1fr; padding:34px;}
+    .section{padding:64px 0;}
+  }
+  .brand-text .place,.nav-cta{white-space:nowrap;}
+  @media (max-width:560px){
+    .nav-cta{padding:9px 12px; font-size:12.5px; gap:7px;}
+    .nav-cta svg{display:none;}
+    .brand{gap:9px;}
+    .brand-text .name{font-size:17px;}
+    .brand-text .place{font-size:8.5px; letter-spacing:0.1em;}
+    .services-grid{grid-template-columns:1fr;}
+    .wrap{padding:0 20px;}
+    nav{padding:14px 20px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  /* mobile nav drawer */
+  .mobile-nav{
+    display:none; position:fixed; inset:0; z-index:70; background:rgba(255,255,255,0.99);
+    flex-direction:column; align-items:center; justify-content:center; gap:28px;
+  }
+  .mobile-nav.open{display:flex;}
+  .mobile-nav a{font-family:'Oswald', sans-serif; font-size:24px; letter-spacing:0.02em;}
+  .mobile-nav .close-btn{position:absolute; top:22px; right:26px; font-size:28px; background:none; border:none; color:var(--paper);}
+  .contact-panel{
+    --panel:#101e2c; --paper:#eef5f9; --paper-dim:#b4c6d3; --slate:#8aa0b3;
+    --line:rgba(238,245,249,0.14); --accent:#1a96c9; --accent-light:#5cc8ee; --accent2:#f2b34a;
+    background:#0a1520; border-color:#0a1520;
+  }
+  .contact-panel .btn-outline:hover{background:rgba(242,179,74,0.12);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M20 2 35.6 11v18L20 38 4.4 29V11z" stroke="#0b7fb0" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M20 9.5s-7.5 8.6-7.5 13.6a7.5 7.5 0 0 0 15 0c0-5-7.5-13.6-7.5-13.6z" fill="#1a96c9"/>
+        <path d="M16.2 23.6a4 4 0 0 0 3.8 3.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="name">CLEARFLOW</span>
+        <span class="place">PLUMBING</span>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Recent Work</a>
+      <a href="#trust">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="tel:+27000000000">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      +27 00 000 0000
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">☰</button>
+  </nav>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <button class="close-btn" id="navClose" aria-label="Close menu">✕</button>
+  <a href="#services">Services</a>
+  <a href="#work">Recent Work</a>
+  <a href="#trust">Why Us</a>
+  <a href="#contact">Contact</a>
+  <a href="tel:+27000000000" style="color:var(--accent-light);">+27 00 000 0000</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">FAMILY-OWNED · SINCE 2009</div>
+        <h1>When the pipes<br>act up, <em>we<br>show up.</em></h1>
+        <p class="lede">Leaks, clogs, water heaters, and everything behind the wall — Clearflow Plumbing keeps homes and businesses running clean and dry, day or night.</p>
+        <div class="plate">LICENSED · INSURED · 24/7 EMERGENCY CALLS</div>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="tel:+27000000000">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Call +27 00 000 0000
+          </a>
+          <a class="btn btn-whatsapp" href="https://wa.me/27000000000?text=Hi%20Clearflow%20Plumbing%2C%20I%27d%20like%20some%20help%20with..." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.986.579 3.836 1.578 5.392L2 22l4.735-1.545A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.77 0-3.42-.51-4.813-1.393l-.345-.213-3.06.999.99-3.037-.223-.35A7.947 7.947 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+            Message on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=900&q=80&auto=format&fit=crop" alt="Clearflow Plumbing technician on a job">
+        <span class="hero-photo-tag">On site — this week</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="pipeline">
+    <div class="spine"></div>
+
+    <!-- SERVICES -->
+    <section class="section reveal" id="services">
+      <div class="wrap">
+        <div class="joint"><span class="dot"></span><span class="branch"></span></div>
+        <div class="section-head">
+          <div class="eyebrow">WHAT WE FIX</div>
+          <h2>Six calls we<br>get most.</h2>
+          <p>From a slow drip under the sink to a full repipe, this is the work that fills our schedule — and the work we're fastest at.</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <span class="service-tag">01 — LEAKS</span>
+            <h3>Leak Detection &amp; Repair</h3>
+            <p>We trace hidden leaks before they turn into warped floors and water bills that don't make sense.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-tag">02 — DRAINS</span>
+            <h3>Drain &amp; Sewer Clearing</h3>
+            <p>Camera inspection and real clearing — not just a snake down the line and a shrug.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-tag">03 — HOT WATER</span>
+            <h3>Water Heater Service</h3>
+            <p>Tank and tankless install, repair, and flushing, sized right for your household.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-tag">04 — FIXTURES</span>
+            <h3>Fixture Installation</h3>
+            <p>Faucets, sinks, toilets, and showers set level, sealed, and leak-free the first time.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-tag">05 — REPIPING</span>
+            <h3>Repiping &amp; Repair</h3>
+            <p>We replace aging galvanized or copper runs before a small leak becomes a flood.</p>
+          </div>
+          <div class="service-card">
+            <span class="service-tag">06 — EMERGENCY</span>
+            <h3>24/7 Emergency Calls</h3>
+            <p>Burst pipe at 2am? The phone gets answered by a person, not a machine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section reveal" id="work">
+      <div class="wrap">
+        <div class="joint"><span class="dot"></span><span class="branch"></span></div>
+        <div class="section-head">
+          <div class="eyebrow">RECENT JOBS</div>
+          <h2>A few tickets<br>from this month.</h2>
+        </div>
+        <div class="gallery-grid">
+          <a href="#" aria-label="Bathroom repair job">
+            <img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?w=700&q=80&auto=format&fit=crop" alt="Bathroom plumbing repair">
+            <span class="gallery-cap">JOB #0442 — BATHROOM REPAIR</span>
+          </a>
+          <a href="#" aria-label="Faucet installation">
+            <img src="https://images.unsplash.com/photo-1521207418485-99c705420785?w=700&q=80&auto=format&fit=crop" alt="Kitchen faucet running water">
+            <span class="gallery-cap">JOB #0439 — FAUCET SWAP</span>
+          </a>
+          <a href="#" aria-label="Tool kit for a service call">
+            <img src="https://images.unsplash.com/photo-1640682841767-cdfce3aea6e0?w=700&q=80&auto=format&fit=crop" alt="Plumbing tool kit">
+            <span class="gallery-cap">JOB #0435 — SERVICE CALL PREP</span>
+          </a>
+          <a href="#" aria-label="Pipe fitting work">
+            <img src="https://images.unsplash.com/photo-1620653713380-7a34b773fef8?w=700&q=80&auto=format&fit=crop" alt="Hand tool for pipe fitting">
+            <span class="gallery-cap">JOB #0428 — FITTING REPLACEMENT</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="section reveal" id="trust">
+      <div class="wrap">
+        <div class="joint"><span class="dot"></span><span class="branch"></span></div>
+        <div class="section-head">
+          <div class="eyebrow">WHY CUSTOMERS CALL US</div>
+          <h2>The numbers,<br>read like gauges.</h2>
+        </div>
+        <div class="gauges">
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="gauge-ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="gauge-ring" data-pct="0.85" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+              <text x="60" y="66" text-anchor="middle" class="gauge-num">15+</text>
+            </svg>
+            <div class="gauge-label">Years in the trade</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="gauge-ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="gauge-ring" data-pct="0.95" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+              <text x="60" y="66" text-anchor="middle" class="gauge-num">500+</text>
+            </svg>
+            <div class="gauge-label">Jobs completed</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="gauge-ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="gauge-ring" data-pct="0.7" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+              <text x="60" y="66" text-anchor="middle" class="gauge-num">45m</text>
+            </svg>
+            <div class="gauge-label">Avg. emergency response</div>
+          </div>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120">
+              <circle class="gauge-ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="gauge-ring" data-pct="1" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/>
+              <text x="60" y="66" text-anchor="middle" class="gauge-num">100%</text>
+            </svg>
+            <div class="gauge-label">Licensed &amp; insured</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section reveal" id="contact">
+      <div class="wrap">
+        <div class="joint"><span class="dot"></span><span class="branch"></span></div>
+        <div class="contact-panel">
+          <div>
+            <div class="eyebrow">GET IN TOUCH</div>
+            <h2>Tell us what's<br>leaking.</h2>
+            <p>Message us on WhatsApp with a photo of the problem and we'll give you a straight answer — usually within the hour.</p>
+            <div class="contact-actions">
+              <a class="btn btn-whatsapp" href="https://wa.me/27000000000?text=Hi%20Clearflow%20Plumbing%2C%20I%27d%20like%20some%20help%20with..." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.986.579 3.836 1.578 5.392L2 22l4.735-1.545A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.77 0-3.42-.51-4.813-1.393l-.345-.213-3.06.999.99-3.037-.223-.35A7.947 7.947 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+                WhatsApp Us
+              </a>
+              <a class="btn btn-outline" href="tel:+27000000000">Call Instead</a>
+            </div>
+          </div>
+          <div class="contact-list">
+            <div class="contact-row"><span>Phone</span><span>+27 00 000 0000</span></div>
+            <div class="contact-row"><span>WhatsApp</span><span>+27 00 000 0000</span></div>
+            <div class="contact-row"><span>Service area</span><span>North West</span></div>
+            <div class="contact-row"><span>Hours</span><span>Mon–Sat, 07:00–19:00</span></div>
+            <div class="contact-row"><span>Emergencies</span><span>24/7</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <p style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 40 40" width="22" height="22" fill="none" aria-hidden="true"><path d="M20 2 35.6 11v18L20 38 4.4 29V11z" stroke="#0b7fb0" stroke-width="2" stroke-linejoin="round"/><path d="M20 9.5s-7.5 8.6-7.5 13.6a7.5 7.5 0 0 0 15 0c0-5-7.5-13.6-7.5-13.6z" fill="#1a96c9"/></svg>© 2026 CLEARFLOW PLUMBING — LICENSED &amp; INSURED</p>
+    <p>SITE BUILT WITH CARE, PIPE BY PIPE</p>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/27000000000?text=Hi%20Clearflow%20Plumbing%2C%20I%27d%20like%20some%20help%20with..." target="_blank" rel="noopener" aria-label="Message on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.986.579 3.836 1.578 5.392L2 22l4.735-1.545A9.953 9.953 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.77 0-3.42-.51-4.813-1.393l-.345-.213-3.06.999.99-3.037-.223-.35A7.947 7.947 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/></svg>
+</a>
+
+<script>
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const navClose = document.getElementById('navClose');
+  const mobileNav = document.getElementById('mobileNav');
+  navToggle.addEventListener('click', () => mobileNav.classList.add('open'));
+  navClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.remove('open')));
+
+  // reveal + gauges + pipe joints on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        const rings = entry.target.querySelectorAll('.gauge-ring');
+        rings.forEach(r => {
+          const pct = parseFloat(r.getAttribute('data-pct'));
+          const circumference = 326;
+          r.style.strokeDashoffset = circumference - (circumference * pct);
+        });
+      }
+    });
+  }, { threshold: 0.25 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
