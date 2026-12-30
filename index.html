@@ -1529,6 +1529,83 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
 @media (max-width:900px){.hero{padding-top:104px;min-height:0}.hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
 @media (prefers-reduced-motion:reduce){.hs{transition:none}}
 </style>
+<style>
+/* Loader depth: glow, moving floor grid, tilted rings, fly-through exit */
+#intro{overflow:hidden;perspective:900px;background:radial-gradient(circle at 50% 45%,#23384d 0,#17181b 45%,#08090b 100%)}
+#intro::before{content:'';position:absolute;left:-50%;right:-50%;bottom:-20%;height:65%;background:linear-gradient(rgba(79,168,232,.28) 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,rgba(79,168,232,.28) 1px,transparent 1px) 0 0/48px 100%;transform:rotateX(68deg);transform-origin:bottom;-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:floorMove 1.2s linear infinite}
+#intro::after{content:'';position:absolute;width:min(78vw,380px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(126,196,242,.55);box-shadow:0 0 0 34px rgba(79,168,232,.05),0 0 0 35px rgba(126,196,242,.22),0 0 70px rgba(79,168,232,.3);animation:ringTilt 3s ease-in-out infinite alternate}
+#intro .intro-in{position:relative;z-index:1;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#intro.off .intro-in{transform:scale(2.4)}
+#intro .intro-badge{box-shadow:0 30px 50px -12px #000,0 0 40px rgba(79,168,232,.45)}
+@keyframes floorMove{to{background-position:0 48px,0 0}}
+@keyframes ringTilt{from{transform:rotateX(68deg) rotateZ(0)}to{transform:rotateX(52deg) rotateY(18deg)}}
+
+/* Page depth: full-width bands, lit edges, raised cards */
+main section:nth-of-type(even):not(.section-light){border-image:linear-gradient(180deg,#0f1013,#1d2129 55%,#0f1013) fill 0//0 100vmax}
+.section-title{text-shadow:0 14px 34px rgba(0,0,0,.28)}
+.section-light .section-title{text-shadow:none}
+.service-card,.pk-card,.ort-box,.pg-panel,.sts-stage{box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 4px rgba(0,0,0,.25),0 28px 50px -24px rgba(0,0,0,.7)}
+.service-card,.pk-card{background-image:linear-gradient(160deg,rgba(79,168,232,.11),transparent 55%)}
+.section-light :is(.service-card,.pk-card,.ort-box){box-shadow:0 2px 4px rgba(23,24,27,.06),0 26px 44px -22px rgba(23,24,27,.3)}
+.reveal{transform:perspective(1100px) translateY(46px) rotateX(9deg);transform-origin:50% 100%}
+.reveal.in-view{transform:none}
+@media (hover:hover){.service-card:hover,.pk-card:hover{translate:0 -8px}}
+.service-card,.pk-card{transition:translate .3s,transform .7s,opacity .7s}
+@media (prefers-reduced-motion:reduce){#intro::before,#intro::after{animation:none}.reveal{transform:none}}
+</style>
+<style>
+/* White sections */
+#manifesto,#services,#process,#faq{--white:#17181B;--grey:#50545D;--card:#fff;--border:#E1E5EB;--charcoal2:#fff;--sky:#1673B8;color:var(--white)}
+main #manifesto,main #services,main #process,main #faq{border-image:linear-gradient(#fff,#f1f4f8) fill 0//0 100vmax}
+#manifesto .section-title,#services .section-title,#process .section-title,#faq .section-title{text-shadow:none}
+#services .service-card,#process .ort-box{background-color:#fff;box-shadow:0 2px 4px rgba(23,24,27,.06),0 26px 44px -22px rgba(23,24,27,.3)}
+</style>
+<style>
+.ort-terms{margin:0;padding:6px 22px;background:#fff;color:#17181B;border-radius:18px;box-shadow:0 26px 50px -24px rgba(0,0,0,.6)}
+.ort-terms details+details{border-top:1px solid #E1E5EB}
+.ort-terms summary{display:flex;justify-content:space-between;align-items:center;padding:17px 0;font-weight:600;font-size:16px;cursor:pointer;list-style:none}
+.ort-terms summary::-webkit-details-marker{display:none}
+.ort-terms summary::after{content:'+';font-size:22px;font-weight:400;color:#1673B8}
+.ort-terms details[open] summary::after{content:'−'}
+.ort-terms p{margin:-4px 0 16px;color:#50545D;font-size:14.5px;line-height:1.65}
+nav .nav-cta{border-radius:999px;text-transform:none;letter-spacing:0;font-size:13px;padding:9px 17px;background:#fff;color:#17181B;margin-right:6px;box-shadow:0 0 0 3px rgba(79,168,232,.45);white-space:nowrap}
+nav .nav-cta:hover{background:var(--sky-lt)}
+</style>
+<style>
+@media (max-width:900px){
+.nav-links{background:linear-gradient(165deg,#fff 55%,#e7f2fc)!important;border:0!important;border-radius:28px 0 0 28px;box-shadow:-30px 0 70px rgba(0,0,0,.55);gap:8px!important;overflow-y:auto;perspective:800px}
+.nav-links li{opacity:0;transform:translateX(40px) rotateY(-18deg);transition:opacity .35s,transform .45s}
+.nav-links.is-open li{opacity:1;transform:none}
+.nav-links.is-open li:nth-child(2){transition-delay:.05s}.nav-links.is-open li:nth-child(3){transition-delay:.1s}.nav-links.is-open li:nth-child(4){transition-delay:.15s}.nav-links.is-open li:nth-child(5){transition-delay:.2s}.nav-links.is-open li:nth-child(6){transition-delay:.25s}.nav-links.is-open li:nth-child(7){transition-delay:.3s}
+.nav-links li a{color:#17181B;background:#fff;border:1px solid #e4e9f0!important;border-radius:14px;padding:13px 18px;min-height:52px;text-transform:none;letter-spacing:0;font-size:17px;font-weight:600;justify-content:space-between;box-shadow:0 10px 20px -14px rgba(23,24,27,.45)}
+.nav-links li a::after{display:block;content:'›';position:static;width:auto;height:auto;background:none;color:#1673B8;font-size:22px}
+.nav-links li a.active{background:#17181B;color:#fff}
+.nav-links li a.active::after{color:#7EC4F2}
+}
+@media (prefers-reduced-motion:reduce){.nav-links li{transition:none}}
+</style>
+<style>
+/* loader: no ring */
+#intro::after{display:none}
+/* menu with depth */
+@media (max-width:900px){
+.nav-links{background:radial-gradient(circle at 90% 8%,#2f6c99 0,transparent 45%),linear-gradient(165deg,#1f2a38,#0c0e12)!important;gap:11px!important}
+.nav-links::after{content:'ORT';position:absolute;right:8px;bottom:0;font-size:110px;font-weight:800;color:rgba(255,255,255,.06);pointer-events:none}
+.nav-links li a{background:linear-gradient(145deg,#fff,#e3eef9);border:0!important;box-shadow:0 5px 0 #7fa8c9,0 18px 26px -10px rgba(0,0,0,.7)}
+.nav-links li a:active{translate:0 4px;box-shadow:0 1px 0 #7fa8c9}
+.nav-links li a.active{background:linear-gradient(145deg,#7ec4f2,#3e96d6);color:#0c0e12;box-shadow:0 5px 0 #246796,0 0 30px rgba(79,168,232,.55)}
+.nav-links li a.active::after{color:#0c0e12}
+}
+.flock{display:block;width:100%;height:240px;margin-bottom:24px;border-radius:22px;background:linear-gradient(#eef6fd,#fff);touch-action:pan-y;cursor:pointer}
+</style>
+<style>
+@media (max-width:900px){
+.nav-links{background:radial-gradient(circle at 100% 0,rgba(79,168,232,.14),transparent 30%),linear-gradient(165deg,#1b2129,#0c0e12)!important;height:100dvh!important;padding-bottom:56px!important}
+.nav-links li{flex-shrink:0;overflow:visible}
+.nav-links li a{height:auto;overflow:visible;line-height:1.5;white-space:nowrap;overflow-wrap:normal;padding:13px 18px}
+.nav-links li a.active{font-weight:600;box-shadow:0 5px 0 #246796}
+}
+</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="intro-in"><img class="intro-badge" src="data:image/webp;base64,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" alt="" width="108" height="108"><b>ORT<span>.</span>Studios</b><i></i></div></div>
@@ -1542,7 +1619,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
 <nav aria-label="Main">
   <a href="#" class="nav-logo" aria-label="ORT Studios home"><img class="logo-badge" src="data:image/webp;base64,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" alt="" width="38" height="38"><span class="logo-text">ORT<span>.</span>Studios</span></a>
   <ul class="nav-links" id="nav-links"><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#contact">Contact</a></li></ul>
-  <a href="#contact" class="nav-cta">Start a Project</a>
+  <a href="#contact" class="nav-cta">Let’s talk</a>
   <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
     <span></span><span></span><span></span>
   </button>
@@ -1569,8 +1646,8 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
   <div class="manifesto-grid">
     <div class="manifesto-quote reveal">Most studios sell you a proposal and a promise. <em>I sell you a link you can click.</em></div>
     <div class="manifesto-support">
-      <p class="reveal">Small trade businesses get pitched constantly and burned occasionally. So instead of a deck, every engagement starts with a real, working site, built around your actual business, not a placeholder template, sitting on a link I send you for free.</p>
-      <p class="reveal">If it's good, we talk about going live. If it's not, you've lost nothing. That's the whole pitch.</p>
+      <p class="reveal">Instead of a proposal, you get a free working demo built around your business, on a link I send you.</p>
+      <p class="reveal">Like it? We talk about going live. If not, you’ve lost nothing.</p>
       <p class="manifesto-cite reveal">The way every ORT project starts</p>
     </div>
   </div>
@@ -1583,7 +1660,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
   <div class="section-header reveal">
     <div class="section-eyebrow">The Process</div>
     <h2 class="section-title">From Sketch to <em>Shipped,</em> on Scroll.</h2>
-    <p class="section-sub">Roughly what happens between the first idea and the live demo landing in your WhatsApp. Scroll to watch it happen.</p>
+    <p class="section-sub">From first idea to live demo. Scroll to watch.</p>
   </div>
   <div class="sts-stage reveal" id="stsStage">
     <div class="sts-layer sts-sketch" aria-hidden="true">
@@ -1661,7 +1738,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
   <div class="section-header">
     <div class="section-eyebrow">Portfolio</div>
     <h2 class="section-title">Recent <em>Projects.</em></h2>
-    <p class="section-sub">A selection of concept builds and sample layouts that show my design and frontend process, not commissioned client work.</p>
+    <p class="section-sub">Concept builds and sample layouts, not commissioned client work.</p>
   </div>
   <div class="fd" id="fd">
     <div class="fd-folder-wrap">
@@ -1702,7 +1779,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Bakery Website</div>
         <div class="project-name">Velvet Oven Bakery</div>
-        <div class="project-desc">A warm, elegant site for an artisan bakery, with a story-driven brand introduction, a showcase of custom cakes and pastries, and customer testimonials that build trust before a first order.</div>
+        <div class="project-desc">A warm, elegant site for an artisan bakery.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1717,7 +1794,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Fitness &amp; Gym</div>
         <div class="project-name">Iron Republic Gym</div>
-        <div class="project-desc">A bold, high-energy site for a premium gym, with a class schedule, a facility gallery, and a straightforward membership sign-up flow.</div>
+        <div class="project-desc">A bold, high-energy site for a premium gym.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1732,7 +1809,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Restaurant &amp; Pizzeria</div>
         <div class="project-name">Fuoco Pizzeria</div>
-        <div class="project-desc">A high-energy site for a wood-fired Neapolitan pizzeria, with an appetite-driving hero, a full menu showcase, and a straightforward path to order or book a table.</div>
+        <div class="project-desc">A high-energy site for a wood-fired Neapolitan pizzeria.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1747,7 +1824,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Barbershop &amp; Grooming</div>
         <div class="project-name">Blade &amp; Baron</div>
-        <div class="project-desc">A sharp, masculine site for a premium barbershop, with a services and pricing menu, a gallery of the shop and cuts, and a clean booking call-to-action.</div>
+        <div class="project-desc">A sharp, masculine site for a premium barbershop.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1762,7 +1839,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Automotive Showcase</div>
         <div class="project-name">The Collection</div>
-        <div class="project-desc">A blueprint-styled showcase for a private car collection, walking through six standout machines with detailed spec breakdowns and a cinematic, scroll-driven reveal.</div>
+        <div class="project-desc">A blueprint-styled showcase for a private car collection.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1777,7 +1854,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Plumbing &amp; Trades</div>
         <div class="project-name">Clearflow Plumbing</div>
-        <div class="project-desc">A trustworthy, mobile-first site for a family-owned plumbing company, with a click-to-call header, an emergency-ready hero, and clear service sections that turn urgent searches into phone calls.</div>
+        <div class="project-desc">A trustworthy, mobile-first site for a family-owned plumbing company.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1792,7 +1869,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Luxury Island Resort</div>
         <div class="project-name">Azurelle Island Resort</div>
-        <div class="project-desc">A cinematic, story-led site for a private island resort, with a boat-arrival opening, villa and dining sections, curated experiences and a booking panel, all revealed on scroll.</div>
+        <div class="project-desc">A cinematic, story-led site for a private island resort.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1837,7 +1914,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Guesthouse &amp; Lodging</div>
         <div class="project-name">Acacia Rest Guesthouse</div>
-        <div class="project-desc">A warm, glass-and-bushveld styled site for a small family guesthouse, with room details, a day-in-the-life story and a simple booking enquiry.</div>
+        <div class="project-desc">A warm, glass-and-bushveld styled site for a small family guesthouse.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1852,7 +1929,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Fine Dining</div>
         <div class="project-name">Ember &amp; Oak</div>
-        <div class="project-desc">A dark, fire-lit site for a fine-dining restaurant, with a seasonal menu, a story section, guest reviews and a clear reserve-a-table call to action.</div>
+        <div class="project-desc">A dark, fire-lit site for a fine-dining restaurant.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1867,7 +1944,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Coffee Shop</div>
         <div class="project-name">Drift Coffee</div>
-        <div class="project-desc">A calm, editorial site for a specialty coffee bar, with a menu, a rotating beans showcase and visit details that get people through the door.</div>
+        <div class="project-desc">A calm, editorial site for a specialty coffee bar.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1882,7 +1959,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Spa &amp; Wellness</div>
         <div class="project-name">Serene Spa &amp; Wellness</div>
-        <div class="project-desc">A soft, sage-toned site for a wellness spa, with treatment listings, an about story and a booking prompt built for quick mobile reservations.</div>
+        <div class="project-desc">A soft, sage-toned site for a wellness spa.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1942,7 +2019,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Custom Cakes</div>
         <div class="project-name">Heaven&#x27;s Sprinkle Cakes</div>
-        <div class="project-desc">A bright, playful site for a custom celebration cake maker, with flavour picks, a recent-bakes gallery, FAQs and a WhatsApp ordering flow.</div>
+        <div class="project-desc">A bright, playful site for a custom celebration cake maker.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1957,7 +2034,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Plumbing &amp; Trades</div>
         <div class="project-name">Ati Maintenance</div>
-        <div class="project-desc">A no-nonsense, trust-first site for a grease trap, plumbing and maintenance company, with a click-to-call header, a three-service layout, an FAQ and a quote request.</div>
+        <div class="project-desc">A no-nonsense, trust-first site for a grease trap, plumbing and maintenance company.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -1972,7 +2049,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
       <div class="project-body">
         <div class="project-type">Educational Guide</div>
         <div class="project-name">Wealth &amp; Faith Guide</div>
-        <div class="project-desc">A dramatic, editorial reading experience on what Scripture teaches about money, with a statue hero, principle-by-principle sections, myths and a practical plan.</div>
+        <div class="project-desc">A dramatic, editorial reading experience on what Scripture teaches about money.</div>
         <div class="project-stack">
           <span class="stack-pill">HTML</span>
           <span class="stack-pill">CSS</span>
@@ -2013,15 +2090,9 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
 <hr class="divider">
 
 <!-- FAQ -->
-<section id="playground">
-  <div class="pg-panel tc-zone" id="pg-panel">
-    <div class="pg-big">Make it <em>move.</em></div>
-    <p class="pg-sub">The little details are where a site starts to feel alive. Wave your cursor around.</p>
-    <div class="tc-hint" id="pg-hint">Move your cursor</div>
-  </div>
-</section>
 
-<section id="process"><div class="section-header"><div class="section-eyebrow">Process</div><h2 class="section-title">Five stages,<br><em>no surprises.</em></h2><p class="section-sub">Timelines are indicative and start once your content is received. Delays in feedback or content move the dates.</p></div><ol class="ort-grid ort-steps"><li class="ort-box rv"><span class="ort-num">01</span><h3>Discover</h3><div class="ort-price">1–3 days</div><p class="ort-note">Short call or chat about your business, audience and goals. You send logo, text and photos. Deliverable: agreed scope and page list.</p></li><li class="ort-box rv"><span class="ort-num">02</span><h3>Plan</h3><div class="ort-price">2–4 days</div><p class="ort-note">Page structure and content outline. Scope, price and timeline are confirmed in writing. 50% deposit starts the work.</p></li><li class="ort-box rv"><span class="ort-num">03</span><h3>Design</h3><div class="ort-price">3–7 days</div><p class="ort-note">Visual direction and key page layouts shown to you on screen. Revision rounds apply here.</p></li><li class="ort-box rv"><span class="ort-num">04</span><h3>Build</h3><div class="ort-price">4–10 days</div><p class="ort-note">Responsive build, tested on common Android and iPhone widths. You review a live preview link.</p></li><li class="ort-box rv"><span class="ort-num">05</span><h3>Launch</h3><div class="ort-price">1–2 days</div><p class="ort-note">Final checks, domain and hosting connection, go-live. Remaining 50% is due before go-live.</p></li></ol></section><section id="pricing"><div class="section-header"><div class="section-eyebrow">Pricing</div><h2 class="section-title">Indicative packages,<br><em>confirmed after scope.</em></h2><p class="section-sub">All prices are indicative. Your final quote depends on pages, content and features, and is agreed before work starts.</p></div><div class="ort-grid"><div class="ort-box rv"><h3>ORT Launch</h3><div class="ort-tag">A small, sharp online presence</div><div class="ort-price">R3,500–R5,000</div><ul><li>1–3 pages</li><li>Custom responsive layout</li><li>Mobile navigation</li><li>Contact and social links</li><li>Basic SEO structure</li><li>Two revision rounds</li></ul></div><div class="ort-box rv"><h3>ORT Growth</h3><div class="ort-tag">Built to bring in enquiries</div><div class="ort-price">R6,500–R9,500</div><ul><li>4–6 pages</li><li>Custom page layouts</li><li>Services, gallery or product sections</li><li>Testimonials and FAQ sections</li><li>Enquiry-focused calls to action</li><li>Metadata and social sharing</li><li>Three revision rounds</li></ul></div><div class="ort-box rv"><h3>ORT Signature</h3><div class="ort-tag">A standout, custom experience</div><div class="ort-price">R10,000–R16,000</div><ul><li>7–10 pages</li><li>Bespoke visual direction</li><li>Custom interactions and animations</li><li>Detailed service or product pages</li><li>Enhanced responsive layouts</li><li>SEO foundations and performance optimisation</li><li>Four revision rounds</li></ul></div><div class="ort-box feat rv"><h3>ORT Hospitality</h3><div class="ort-tag">Guesthouses, lodges, resorts, B&amp;Bs, venues</div><div class="ort-price">R12,000–R22,000</div><ul><li>6–10 pages</li><li>Accommodation and room pages</li><li>Facilities and experiences</li><li>Property galleries</li><li>Location sections</li><li>Enquiry-led booking interfaces</li><li>FAQs and contact routes</li><li>Responsive design and SEO foundations</li></ul></div></div><h3 class="ort-sub">Optional maintenance</h3><p class="ort-note">Monthly plans for small updates after launch. They cover frontend changes only.</p><div class="ort-grid"><div class="ort-box rv"><h3>Essential Care</h3><div class="ort-price">R299/month</div><ul><li>Up to 2 small text or image updates</li><li>Monthly link and mobile check</li><li>Email or WhatsApp support</li></ul><ul class="ex"><li>Not included: new pages</li><li>Not included: redesigns</li><li>Not included: backend work</li></ul></div><div class="ort-box rv"><h3>Growth Care</h3><div class="ort-price">R499/month</div><ul><li>Up to 5 small updates</li><li>Monthly speed and SEO check</li><li>Priority replies</li></ul><ul class="ex"><li>Not included: new pages</li><li>Not included: content writing or photography</li><li>Not included: backend work</li></ul></div><div class="ort-box rv"><h3>Signature Care</h3><div class="ort-price">R899/month</div><ul><li>Up to 10 updates, including section tweaks</li><li>Monthly speed, accessibility and SEO check</li><li>Priority support and minor animation adjustments</li></ul><ul class="ex"><li>Not included: full redesigns</li><li>Not included: third-party service fees</li><li>Not included: backend work</li></ul></div></div><div id="terms"><h3 class="ort-sub">Project terms</h3><ul class="ort-terms"><li><b>Scope:</b> the agreed page list and features. Extra pages or features are quoted before work begins.</li><li><b>Payment:</b> 50% deposit to start, 50% before go-live.</li><li><b>Revisions:</b> the number of rounds in your package. Extra rounds are quoted.</li><li><b>Ownership:</b> you own the final site files once full payment is received.</li><li><b>Cancellation:</b> the deposit covers work started and is non-refundable once design begins.</li><li><b>Third-party costs:</b> domains, hosting, stock images, premium fonts and external services are paid by you and are not in the package price.</li><li><b>Maintenance:</b> plans exclude new pages, redesigns, backend work and third-party fees.</li></ul></div></section>
+
+<section id="process"><div class="section-header"><div class="section-eyebrow">Process</div><h2 class="section-title">Five stages,<br><em>no surprises.</em></h2><p class="section-sub">Timelines start once I have your content. Delays can move dates.</p></div><ol class="ort-grid ort-steps"><li class="ort-box rv"><span class="ort-num">01</span><h3>Discover</h3><div class="ort-price">1–3 days</div><p class="ort-note">Short call or chat about your business, audience and goals. You send logo, text and photos. Deliverable: agreed scope and page list.</p></li><li class="ort-box rv"><span class="ort-num">02</span><h3>Plan</h3><div class="ort-price">2–4 days</div><p class="ort-note">Page structure and content outline. Scope, price and timeline are confirmed in writing. 50% deposit starts the work.</p></li><li class="ort-box rv"><span class="ort-num">03</span><h3>Design</h3><div class="ort-price">3–7 days</div><p class="ort-note">Visual direction and key page layouts shown to you on screen. Revision rounds apply here.</p></li><li class="ort-box rv"><span class="ort-num">04</span><h3>Build</h3><div class="ort-price">4–10 days</div><p class="ort-note">Responsive build, tested on common Android and iPhone widths. You review a live preview link.</p></li><li class="ort-box rv"><span class="ort-num">05</span><h3>Launch</h3><div class="ort-price">1–2 days</div><p class="ort-note">Final checks, domain and hosting connection, go-live. Remaining 50% is due before go-live.</p></li></ol></section><section id="pricing"><div class="section-header"><div class="section-eyebrow">Pricing</div><h2 class="section-title">Indicative packages,<br><em>confirmed after scope.</em></h2><p class="section-sub">All prices are indicative. Your final quote depends on pages, content and features, and is agreed before work starts.</p></div><div class="ort-grid"><div class="ort-box rv"><h3>ORT Launch</h3><div class="ort-tag">A small, sharp online presence</div><div class="ort-price">R3,500–R5,000</div><ul><li>1–3 pages</li><li>Custom responsive layout</li><li>Mobile navigation</li><li>Contact and social links</li><li>Basic SEO structure</li><li>Two revision rounds</li></ul></div><div class="ort-box rv"><h3>ORT Growth</h3><div class="ort-tag">Built to bring in enquiries</div><div class="ort-price">R6,500–R9,500</div><ul><li>4–6 pages</li><li>Custom page layouts</li><li>Services, gallery or product sections</li><li>Testimonials and FAQ sections</li><li>Enquiry-focused calls to action</li><li>Metadata and social sharing</li><li>Three revision rounds</li></ul></div><div class="ort-box rv"><h3>ORT Signature</h3><div class="ort-tag">A standout, custom experience</div><div class="ort-price">R10,000–R16,000</div><ul><li>7–10 pages</li><li>Bespoke visual direction</li><li>Custom interactions and animations</li><li>Detailed service or product pages</li><li>Enhanced responsive layouts</li><li>SEO foundations and performance optimisation</li><li>Four revision rounds</li></ul></div><div class="ort-box feat rv"><h3>ORT Hospitality</h3><div class="ort-tag">Guesthouses, lodges, resorts, B&amp;Bs, venues</div><div class="ort-price">R12,000–R22,000</div><ul><li>6–10 pages</li><li>Accommodation and room pages</li><li>Facilities and experiences</li><li>Property galleries</li><li>Location sections</li><li>Enquiry-led booking interfaces</li><li>FAQs and contact routes</li><li>Responsive design and SEO foundations</li></ul></div></div><h3 class="ort-sub">Optional maintenance</h3><p class="ort-note">Monthly plans for small updates after launch. They cover frontend changes only.</p><div class="ort-grid"><div class="ort-box rv"><h3>Essential Care</h3><div class="ort-price">R299/month</div><ul><li>Up to 2 small text or image updates</li><li>Monthly link and mobile check</li><li>Email or WhatsApp support</li></ul><ul class="ex"><li>Not included: new pages</li><li>Not included: redesigns</li><li>Not included: backend work</li></ul></div><div class="ort-box rv"><h3>Growth Care</h3><div class="ort-price">R499/month</div><ul><li>Up to 5 small updates</li><li>Monthly speed and SEO check</li><li>Priority replies</li></ul><ul class="ex"><li>Not included: new pages</li><li>Not included: content writing or photography</li><li>Not included: backend work</li></ul></div><div class="ort-box rv"><h3>Signature Care</h3><div class="ort-price">R899/month</div><ul><li>Up to 10 updates, including section tweaks</li><li>Monthly speed, accessibility and SEO check</li><li>Priority support and minor animation adjustments</li></ul><ul class="ex"><li>Not included: full redesigns</li><li>Not included: third-party service fees</li><li>Not included: backend work</li></ul></div></div><div id="terms"><h3 class="ort-sub">Project terms</h3><div class="ort-terms"><details><summary>Scope</summary><p>The agreed page list and features. Extra pages or features are quoted before work begins.</p></details><details><summary>Payment</summary><p>50% deposit to start, 50% before go-live.</p></details><details><summary>Revisions</summary><p>The number of rounds in your package. Extra rounds are quoted.</p></details><details><summary>Ownership</summary><p>You own the final site files once full payment is received.</p></details><details><summary>Cancellation</summary><p>The deposit covers work started and is non-refundable once design begins.</p></details><details><summary>Third-party costs</summary><p>Domains, hosting, stock images, premium fonts and external services are paid by you and are not in the package price.</p></details><details><summary>Maintenance</summary><p>Plans exclude new pages, redesigns, backend work and third-party fees.</p></details></div></div></section>
 
 <section id="faq">
   <div class="section-header">
@@ -2034,37 +2105,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
 <hr class="divider">
 
 <!-- PROCESS -->
-<section class="section-light">
-  <div class="section-inner">
-  <div class="section-header">
-    <div class="section-eyebrow">How I Work</div>
-    <h2 class="section-title">A Process Built for <em>Clarity.</em></h2>
-    <p class="section-sub">No surprises, no delays. Here's exactly how we go from idea to a live website.</p>
-  </div>
-  <div class="process-steps">
-    <div class="process-step">
-      <div class="step-circle">1</div>
-      <div class="step-title">Discovery</div>
-      <div class="step-desc">We talk about your goals, audience, and what success looks like for your project.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-circle">2</div>
-      <div class="step-title">Design</div>
-      <div class="step-desc">I create wireframes and visual mockups. You review, give feedback, and we refine until it's right.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-circle">3</div>
-      <div class="step-title">Build</div>
-      <div class="step-desc">Full development with regular check-ins. You see progress, not just a final reveal.</div>
-    </div>
-    <div class="process-step">
-      <div class="step-circle">4</div>
-      <div class="step-title">Launch</div>
-      <div class="step-desc">We go live, I set up hosting, test everything, and hand over the keys, plus ongoing support.</div>
-    </div>
-  </div>
-  </div>
-</section>
+
 
 <hr class="divider">
 
@@ -2122,7 +2163,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
   <div class="wz" id="wz" role="region" aria-label="Project enquiry"><div class="wz-bar" aria-hidden="true"><i id="wz-bar"></i></div><div id="wz-body" aria-live="polite"></div></div>
 <div class="contact-wrap">
     <div class="contact-info">
-      <p>Whether you have a detailed brief or just an idea, reach out. I'm always happy to have a conversation about what you're building.</p>
+      <p>A detailed brief or just an idea, both are welcome.</p>
       <div class="contact-detail">
         <span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
         <div>
@@ -2645,7 +2686,7 @@ ol.ort-steps>li{margin-bottom:18px}.ort-num{position:absolute!important;left:-64
     if (reduce) { if (pgHint) pgHint.style.display = 'none'; }
     else {
       if (coarse && pgHint) pgHint.textContent = 'Drag your finger';
-      textTrail(pgPanel, {
+      if (pgPanel) textTrail(pgPanel, {
         glow: true, tap: true, spacing: 80, max: 12, life: 1000,
         words: ['Design', 'Motion', 'Detail', 'Craft', 'Smooth', 'Alive', 'ORT']
       });
@@ -3078,5 +3119,6 @@ R.forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBo
 var st=document.querySelector('ol.ort-steps');if(st&&!red){var t=0;function u(){t=0;var r=st.getBoundingClientRect(),h=innerHeight;var p=(h*.6-r.top)/r.height;st.style.setProperty('--p',Math.max(0,Math.min(1,p)))}
 addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u()}})();
 </script>
+
 </body>
 </html>
